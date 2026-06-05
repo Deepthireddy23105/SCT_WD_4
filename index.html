@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-brain"></i> AI Tasker
+            </div>
+            <ul class="menu">
+                <li class="active" id="dashboardMenu" data-section="dashboard">
+                    <i class="fas fa-columns"></i> Dashboard
+                </li>
+                <li id="myTasksMenu" data-section="myTasks">
+                    <i class="fas fa-list-check"></i> My Tasks
+                </li>
+                <li id="analyticsMenu" data-section="analytics">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </li>
+                <li id="completedMenu" data-section="completed">
+                    <i class="fas fa-circle-check"></i> Completed
+                </li>
+                <li id="settingsMenu" data-section="settings">
+                    <i class="fas fa-gear"></i> Settings
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div>
+                    <h1>Welcome Back 👋</h1>
+                    <p>Manage your productivity smartly</p>
+                </div>
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <!-- Dashboard Slide -->
+            <section id="dashboard" class="page-section active">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-tasks"></i>
+                        <h3>Total Tasks</h3>
+                        <p id="totalTasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Completed</h3>
+                        <p id="completedTasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Pending</h3>
+                        <p id="pendingTasks">0</p>
+                    </div>
+                </div>
+
+                <div class="task-form-container">
+                    <h3>Add New Task</h3>
+                    <div class="task-form">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?">
+                        <input type="datetime-local" id="taskDate">
+                        <select id="priority">
+                            <option value="High">🔥 High</option>
+                            <option value="Medium" selected>⚡ Medium</option>
+                            <option value="Low">🌱 Low</option>
+                        </select>
+                        <button id="addTaskBtn">Add Task</button>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchTask" placeholder="Search tasks...">
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <h3>Daily Progress</h3>
+                        <span id="progressText">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                </div>
+
+                <div class="task-list" id="taskList">
+                    <!-- Tasks will be rendered here -->
+                </div>
+            </section>
+
+            <!-- My Tasks Slide -->
+            <section id="myTasks" class="page-section hidden">
+                <h2>Pending Tasks</h2>
+                <div class="task-list" id="pendingTaskList"></div>
+            </section>
+
+            <!-- Analytics Slide -->
+            <section id="analytics" class="page-section hidden">
+                <h2>Task Analytics</h2>
+                <div id="analyticsContent" class="analytics-card">
+                    <!-- Analytics content will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Completed Slide -->
+            <section id="completed" class="page-section hidden">
+                <h2>Completed Tasks</h2>
+                <div class="task-list" id="completedTaskList"></div>
+            </section>
+
+            <!-- Settings Slide -->
+            <section id="settings" class="page-section hidden">
+                <h2>Settings</h2>
+                <div class="settings-container">
+                    <div class="setting-item">
+                        <span>Appearance</span>
+                        <button id="lightModeBtn">Switch Theme</button>
+                    </div>
+                    <div class="setting-item">
+                        <span>Clear All Data</span>
+                        <button id="clearDataBtn" class="danger-btn">Clear Tasks</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
